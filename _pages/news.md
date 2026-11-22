@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 ### <span id="head202611"> 11月</span>
 
+* [阿勒泰] 参加斗鱼《和平精英》官方活动
 * [大阪] 度蜜月并拍摄VLOG转型视频博主
 
 ### <span id="head202610"> 10月</span>
