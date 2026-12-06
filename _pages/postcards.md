@@ -48,7 +48,7 @@ var PC_CITIES=[
 ];
 
 (function () {
-  // 国家按拼音 A-Z 排序
+  /* 国家按拼音 A-Z 排序 */
   var PC_CN_SORT = ['澳大利亚','白俄罗斯','比利时','波黑','波兰','德国','俄罗斯','芬兰','韩国','荷兰','加拿大','拉脱维亚','立陶宛','美国','日本','圣马力诺','斯洛文尼亚','泰国','乌克兰','西班牙','意大利','伊朗','印度','印度尼西亚','英国','中国'];
   function cnOrder(name) {
     for (var k = 0; k < PC_CN_SORT.length; k++) {
@@ -88,9 +88,9 @@ var PC_CITIES=[
   }
   function closePopup() { document.getElementById('pcPopup').hidden = true; }
 
-  // 建图前处理地图数据:
-  // 1) 台湾路径并入中国 → 同一区域、同色、悬停一起高亮
-  // 2) 注入圣马力诺独立区域(世界地图数据缺少这个微型国家; 坐标按 Miller 投影计算)
+  /* 建图前处理地图数据:
+     1) 台湾路径并入中国 → 同一区域、同色、悬停一起高亮
+     2) 注入圣马力诺独立区域(世界地图数据缺少这个微型国家; 坐标按 Miller 投影计算) */
   try {
     var jm = window.jvm;
     var wm = jm && jm.WorldMap && jm.WorldMap.maps && jm.WorldMap.maps['world_mill'];
@@ -122,7 +122,7 @@ var PC_CITIES=[
   });
   var mapObj = $('#pcmap').vectorMap('get', 'mapObject');
 
-  // 圣马力诺小区域加描边, 避免与意大利同色不可见
+  /* 圣马力诺小区域加描边, 避免与意大利同色不可见 */
   try {
     var smEl = mapObj.regions && mapObj.regions['SM'] && mapObj.regions['SM'].element;
     if (smEl) {
@@ -131,7 +131,7 @@ var PC_CITIES=[
     }
   } catch (err) {}
 
-  // 基于城市坐标 + Miller 投影计算聚焦(不依赖国家的SVG包围盒——美国/俄罗斯等跨国界路径的包围盒几乎覆盖全图)
+  /* 基于城市坐标 + Miller 投影计算聚焦(不依赖国家的SVG包围盒——美国/俄罗斯等跨国界路径的包围盒几乎覆盖全图) */
   var MAP_R = 6381372, MAP_CM = 11.5;
   var MAP_X0 = -20004297.151525836, MAP_X1 = 20026572.394749384;
   var MAP_Y0 = -12671671.123330014, MAP_Y1 = 6930392.025135122;
@@ -165,7 +165,7 @@ var PC_CITIES=[
     try { mapObj.setFocus(scale, cx, cy); } catch (err) {}
   }
 
-  // 竖式折叠菜单: 大洲 = 可折叠分组, 国家 = 竖排按钮
+  /* 竖式折叠菜单: 大洲 = 可折叠分组, 国家 = 竖排按钮 */
   var byCont = {};
   var firstCont = true;
   for (i = 0; i < PC_CITIES.length; i++) {
