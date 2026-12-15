@@ -2,10 +2,11 @@
 title: "明信片地图"
 permalink: /postcards/
 author_profile: true
+main_js_early: true
 ---
 
 <link rel="stylesheet" href="/assets/js/jvectormap/jquery-jvectormap-1.2.2.css">
-<script src="/assets/js/jvectormap/jquery-1.9.1.min.js"></script>
+<script src="/assets/js/main.min.js"></script>
 <script src="/assets/js/jvectormap/jquery-jvectormap-1.2.2.min.js"></script>
 <script src="/assets/js/jvectormap/jquery-jvectormap-world-mill.js"></script>
 
@@ -196,7 +197,10 @@ var PC_CITIES=[
       var arr = countries[cn];
       var icon = '';
       for (i = 0; i < arr.length; i++) {
-        if (arr[i].images.length) { icon = arr[i].images[0]; break; }
+        if (arr[i].images.length) {
+          icon = arr[i].images[0].replace('/images/postcards/', '/images/postcards/thumbs/').replace(/\.[^./]+$/, '.jpg');
+          break;
+        }
       }
       var li = document.createElement('li');
       var btn = document.createElement('button');

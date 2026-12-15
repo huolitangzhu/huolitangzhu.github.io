@@ -39,19 +39,19 @@ author_profile: true
   <div class="nl-buttons">
 <button type="button" class="nl-btn" data-loc="洛阳"><span class="nl-dot" style="background:#d9534f"></span>洛阳 <small>(39)</small></button>
 <button type="button" class="nl-btn" data-loc="武汉"><span class="nl-dot" style="background:#5bc0de"></span>武汉 <small>(14)</small></button>
-<button type="button" class="nl-btn" data-loc="长沙"><span class="nl-dot" style="background:#5bc0de"></span>长沙 <small>(14)</small></button>
+<button type="button" class="nl-btn" data-loc="长沙"><span class="nl-dot" style="background:#5bc0de"></span>长沙 <small>(15)</small></button>
 <button type="button" class="nl-btn" data-loc="重庆"><span class="nl-dot" style="background:#5bc0de"></span>重庆 <small>(12)</small></button>
-<button type="button" class="nl-btn" data-loc="上海"><span class="nl-dot" style="background:#5bc0de"></span>上海 <small>(10)</small></button>
-<button type="button" class="nl-btn" data-loc="广州"><span class="nl-dot" style="background:#5bc0de"></span>广州 <small>(7)</small></button>
-<button type="button" class="nl-btn" data-loc="西安"><span class="nl-dot" style="background:#5bc0de"></span>西安 <small>(5)</small></button>
+<button type="button" class="nl-btn" data-loc="上海"><span class="nl-dot" style="background:#5bc0de"></span>上海 <small>(11)</small></button>
+<button type="button" class="nl-btn" data-loc="广州"><span class="nl-dot" style="background:#5bc0de"></span>广州 <small>(8)</small></button>
+<button type="button" class="nl-btn" data-loc="西安"><span class="nl-dot" style="background:#5bc0de"></span>西安 <small>(6)</small></button>
 <button type="button" class="nl-btn" data-loc="杭州"><span class="nl-dot" style="background:#5bc0de"></span>杭州 <small>(5)</small></button>
 <button type="button" class="nl-btn" data-loc="南昌"><span class="nl-dot" style="background:#5bc0de"></span>南昌 <small>(5)</small></button>
 <button type="button" class="nl-btn" data-loc="郑州"><span class="nl-dot" style="background:#d9534f"></span>郑州 <small>(5)</small></button>
 <button type="button" class="nl-btn" data-loc="大阪"><span class="nl-dot" style="background:#5cb85c"></span>大阪 <small>(4)</small></button>
 <button type="button" class="nl-btn" data-loc="三亚"><span class="nl-dot" style="background:#5bc0de"></span>三亚 <small>(4)</small></button>
-<button type="button" class="nl-btn" data-loc="北京"><span class="nl-dot" style="background:#5bc0de"></span>北京 <small>(4)</small></button>
-<button type="button" class="nl-btn" data-loc="阿勒泰"><span class="nl-dot" style="background:#5bc0de"></span>阿勒泰 <small>(3)</small></button>
-<button type="button" class="nl-btn" data-loc="深圳"><span class="nl-dot" style="background:#5bc0de"></span>深圳 <small>(3)</small></button>
+<button type="button" class="nl-btn" data-loc="北京"><span class="nl-dot" style="background:#5bc0de"></span>北京 <small>(5)</small></button>
+<button type="button" class="nl-btn" data-loc="阿勒泰"><span class="nl-dot" style="background:#5bc0de"></span>阿勒泰 <small>(4)</small></button>
+<button type="button" class="nl-btn" data-loc="深圳"><span class="nl-dot" style="background:#5bc0de"></span>深圳 <small>(4)</small></button>
 <button type="button" class="nl-btn" data-loc="成都"><span class="nl-dot" style="background:#5bc0de"></span>成都 <small>(3)</small></button>
 <button type="button" class="nl-btn" data-loc="开封"><span class="nl-dot" style="background:#d9534f"></span>开封 <small>(2)</small></button>
 <button type="button" class="nl-btn" data-loc="香港"><span class="nl-dot" style="background:#5bc0de"></span>香港 <small>(2)</small></button>
@@ -68,18 +68,35 @@ document.addEventListener('DOMContentLoaded', function () {
   var status = document.getElementById('nlStatus');
   var details = document.querySelectorAll('details.news-year');
   var items = [];
+  var itemLocs = [];
+  var reLoc = /^\s*\[([^\]]+)\]/;
   for (var d = 0; d < details.length; d++) {
     var lis = details[d].querySelectorAll('li');
     for (var i = 0; i < lis.length; i++) {
-      if ((lis[i].textContent || '').indexOf('[') >= 0) items.push(lis[i]);
+      var m = reLoc.exec(lis[i].textContent || '');
+      if (m) {
+        items.push(lis[i]);
+        itemLocs.push(m[1].split('/'));
+      }
     }
   }
   var active = '__ALL__';
+  function countLoc(loc) {
+    var n = 0;
+    for (var j = 0; j < itemLocs.length; j++) {
+      if (itemLocs[j].indexOf(loc) >= 0) n++;
+    }
+    return n;
+  }
+  for (var b = 0; b < btns.length; b++) {
+    var bloc = btns[b].getAttribute('data-loc');
+    var small = btns[b].querySelector('small');
+    if (small && bloc !== '__ALL__') { small.textContent = '(' + countLoc(bloc) + ')'; }
+  }
   function apply() {
     var shown = 0;
     for (var j = 0; j < items.length; j++) {
-      var txt = items[j].textContent || '';
-      var match = (active === '__ALL__') || txt.indexOf('[' + active + ']') >= 0;
+      var match = (active === '__ALL__') || itemLocs[j].indexOf(active) >= 0;
       items[j].style.display = match ? '' : 'none';
       if (match) shown++;
     }
@@ -87,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var visible = details[d].querySelectorAll('li');
       var any = false;
       for (var i = 0; i < visible.length; i++) {
-        if ((visible[i].textContent || '').indexOf('[') < 0) continue;
+        if (!reLoc.test(visible[i].textContent || '')) continue;
         if (visible[i].style.display !== 'none') { any = true; break; }
       }
       details[d].style.display = any ? '' : 'none';
@@ -336,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
 ### <span id="head202308"> 8月</span>
 
 * [贵州] 参加斗鱼户外《野王的加冕4》官方活动
-* [大阪] 以表情包形式参加观看WYYC悠悠球世界赛 [[本站站长现场合影]](/images/news/2023WYYC.PNG)
+* [大阪] 以表情包形式参加观看WYYC悠悠球世界赛 [[本站站长现场合影]](/images/news/2023WYYC.jpg)
 * [长沙] 参加斗鱼和工会合办户外活动《奶团再出发》 [[鱼吧]](https://yuba.douyu.com/p/127517921692007205)
 * [重庆] 参加斗鱼户外《人生赢家》官方活动 [[鱼吧]](https://yuba.douyu.com/p/226649511691777618)
 
